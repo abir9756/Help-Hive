@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { getTodayInputValue } from "@/lib/events";
+import { authClient } from "@/lib/auth-client";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -27,6 +28,9 @@ const initialFormData = {
 };
 
 const CreateEventPage = () => {
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+
   const [formData, setFormData] = useState(initialFormData);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -53,6 +57,14 @@ const CreateEventPage = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (!user) {
+      setFeedback({
+        type: "error",
+        message: "Please sign in to publish a community event.",
+      });
+      return;
+    }
+
     if (!formData.date || formData.date < getTodayInputValue()) {
       setFeedback({
         type: "error",
@@ -65,12 +77,17 @@ const CreateEventPage = () => {
     setFeedback(null);
 
     try {
-      const response = await fetch(`${API_URL}/createEvent`, {
+      const response = await fetch(`${API_URL}/createEvent/${user.id}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          organizerId: user.id,
+          organizerName: user.name,
+          organizerEmail: user.email,
+        }),
       });
 
       const data = await response.json().catch(() => null);
@@ -183,10 +200,11 @@ const CreateEventPage = () => {
                     className={`${inputStyle} appearance-none pr-11 pl-11`}
                   >
                     <option value="Donation">Donation</option>
-                    <option value="Environment">Environment</option>
+                    <option value="Community Service">Community Service</option>
+                    <option value="Cleanup">Cleanup</option>
+                    <option value="Plantation">Plantation</option>
                     <option value="Education">Education</option>
                     <option value="Healthcare">Healthcare</option>
-                    <option value="Community Support">Community Support</option>
                     <option value="Animal Welfare">Animal Welfare</option>
                   </select>
 
@@ -315,7 +333,9 @@ const CreateEventPage = () => {
                     Event Organizer
                   </h3>
                   <p className="mt-1 text-xs text-brand-muted">
-                    Your registered account will be attached to this event.
+                    {user
+                      ? `Publishing as ${user.name}${user.email ? ` (${user.email})` : ""}.`
+                      : "Sign in to attach your registered account to this event."}
                   </p>
                 </div>
               </div>
@@ -369,7 +389,7 @@ const CreateEventPage = () => {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isPending}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-8 py-3 text-sm font-bold text-white shadow-[0_16px_30px_-18px_rgba(10,61,43,0.7)] transition duration-300 hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <CirclePlus size={20} aria-hidden="true" />

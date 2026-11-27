@@ -1,6 +1,3 @@
-
-
-
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -13,10 +10,13 @@ import {
   ShieldCheck,
   HandHeart,
   LoaderCircle,
+  PencilLine,
+  X,
 } from "lucide-react";
 import JointEventCard from "@/components/jointEvent/jointEventCard";
-
-
+import { Button } from "@heroui/react";
+import EditEvent from "@/components/manageCreateEvent/editEvent";
+import DeleteEvent from "@/components/manageCreateEvent/deleteEvent";
 
 function LoadingState() {
   return (
@@ -30,13 +30,10 @@ function LoadingState() {
   );
 }
 
-export  default async function EventDetailsPage ({params}) {
-
-const {id} = await params;
-const res = await fetch(`http://localhost:5000/upcomingEvent/${id}`)
-const Data = await res.json()
-
-
+export default async function EventDetailsPage({ params }) {
+  const { id } = await params;
+  const res = await fetch(`http://localhost:5000/upcomingEvent/${id}`);
+  const Data = await res.json();
 
   const formatDate = (date) =>
     new Date(date + "T00:00:00").toLocaleDateString("en-US", {
@@ -46,9 +43,6 @@ const Data = await res.json()
       year: "numeric",
     });
 
-
-
-
   if (!Data) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center bg-brand-surface px-5 text-center">
@@ -57,7 +51,9 @@ const Data = await res.json()
           className="text-brand-muted/30"
           aria-hidden="true"
         />
-        <h2 className="mt-5 text-2xl font-bold text-brand-ink">Event Not Found</h2>
+        <h2 className="mt-5 text-2xl font-bold text-brand-ink">
+          Event Not Found
+        </h2>
         <p className="mt-2 text-brand-muted">
           This event may have been removed or does not exist.
         </p>
@@ -133,6 +129,13 @@ const Data = await res.json()
                   </div>
                 </div>
               </div>
+              <div className="flex flex-wrap gap-3 mt-6">
+              
+                <EditEvent Data={Data} />
+
+              
+                <DeleteEvent Data={Data}/>
+              </div>
             </div>
 
             <div className="relative overflow-hidden rounded-[32px] border-4 border-white/10 shadow-2xl">
@@ -156,7 +159,11 @@ const Data = await res.json()
           <div className="rounded-3xl border border-border bg-card p-7 shadow-[0_22px_50px_-46px_rgba(10,61,43,0.5)] md:p-9">
             <div className="mb-6 flex items-center gap-3">
               <div className="rounded-xl bg-brand-soft p-3">
-                <HandHeart className="text-brand-ink" size={23} aria-hidden="true" />
+                <HandHeart
+                  className="text-brand-ink"
+                  size={23}
+                  aria-hidden="true"
+                />
               </div>
               <h2 className="text-2xl font-bold text-brand-ink">
                 About This Event
@@ -166,9 +173,9 @@ const Data = await res.json()
             <p className="leading-8 text-brand-muted">{Data.description}</p>
 
             <p className="mt-5 leading-8 text-brand-muted">
-              Every small contribution can create a meaningful change. Join
-              this community initiative, connect with other volunteers, and
-              help make a positive impact in society.
+              Every small contribution can create a meaningful change. Join this
+              community initiative, connect with other volunteers, and help make
+              a positive impact in society.
             </p>
           </div>
 
@@ -242,14 +249,13 @@ const Data = await res.json()
               href="/upcomingEvent"
               className="mt-6 inline-flex items-center gap-2 font-bold text-brand-ink hover:text-brand-accent"
             >
-              Explore More Events{" "}
-              <ArrowRight size={19} aria-hidden="true" />
+              Explore More Events <ArrowRight size={19} aria-hidden="true" />
             </Link>
           </div>
         </div>
 
         {/* Right Sidebar */}
-       <JointEventCard Data={Data}></JointEventCard>
+        <JointEventCard Data={Data}></JointEventCard>
       </section>
     </main>
   );

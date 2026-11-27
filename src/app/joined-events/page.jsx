@@ -87,8 +87,8 @@ export default async function JoinedEventsPage() {
 
           {/* Booking Cards */}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.map((booking) => (
-             <DeleteBookingEvent booking={booking} key={booking._id}></DeleteBookingEvent>
+            {data.map((booking,index) => (
+             <DeleteBookingEvent booking={booking} key={index}></DeleteBookingEvent>
             ))}
           </div>
         </section>

@@ -25,6 +25,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 
+
 const DeleteBookingEvent = ({booking}) => {
 
      const handleCancelBooking = async()=>{
@@ -125,15 +126,8 @@ const DeleteBookingEvent = ({booking}) => {
                     View
                   </Link>
 
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    className="h-9 rounded-full bg-brand-soft/70 px-2 text-xs font-semibold text-brand-ink hover:bg-brand-soft"
-                  >
-                    <PencilLine size={15} />
-                    Edit
-                  </Button>
+                  
+                    
 
                   <Button
                    onClick={handleCancelBooking}
@@ -146,6 +140,7 @@ const DeleteBookingEvent = ({booking}) => {
                     <X size={15} />
                     Cancel
                   </Button>
+                  
                 </CardFooter>
               </Card>
         </div>
