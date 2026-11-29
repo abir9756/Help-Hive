@@ -16,27 +16,34 @@ import { authClient } from "@/lib/auth-client";
 import { redirect } from "next/navigation";
 import { Button } from "@heroui/react";
 import { FcGoogle } from "react-icons/fc";
+import { toast } from "@/components/ui/toast";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
- const handleLogin = async(e)=>{
+  const handleLogin = async (e) => {
     e.preventDefault();
-    const formData = new FormData(e.target)
-   const user = Object.fromEntries(formData.entries())
-    const {data,error} = await authClient.signIn.email({
-        ...user,
-
-    })
-    if(data){
-        redirect('/')
+    const formData = new FormData(e.target);
+    const user = Object.fromEntries(formData.entries());
+    const { data, error } = await authClient.signIn.email({
+      ...user,
+    });
+    if (data) {
+     
+      toast.add({
+        title: " Login Successfully ",
+        description:new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Dhaka",
+  })
+      });
+       redirect("/");
     }
-    if(error){
-        console.log(error)
+    if (error) {
+      console.log(error);
     }
- }
+  };
 
- const handleGoogleSignUp = async () => {
+  const handleGoogleSignUp = async () => {
     const socialGoogleData = await authClient.signIn.social({
       provider: "google",
     });

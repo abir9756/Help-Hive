@@ -52,14 +52,7 @@ const DeleteEvent = ({ Data }) => {
   };
   return (
     <div>
-      {/* <Button
-        onClick={handleCancelEvent}
-        variant="outline"
-        className="h-11 rounded-full border-red-200 bg-red-50 px-6 font-semibold text-red-600 hover:bg-red-100"
-      >
-        <X className="mr-2 h-4 w-4" />
-        Cancel Event
-      </Button> */}
+   
           <div>
       <Card className="group gap-0 overflow-hidden rounded-3xl border-0 bg-card py-0 ring-1 ring-border shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
         {/* Thumbnail */}
@@ -144,15 +137,13 @@ const DeleteEvent = ({ Data }) => {
           <EditEvent Data={Data}></EditEvent>
 
           <Button
-            onClick={handleCancelEvent}
-            type="button"
-            variant="destructive"
-            size="sm"
-            className="h-9 rounded-full px-2 text-xs font-semibold"
-          >
-            <X size={15} />
-            Cancel
-          </Button>
+        onClick={handleCancelEvent}
+        variant="outline"
+        className="h-11 rounded-full border-red-200 bg-red-50 px-6 font-semibold text-red-600 hover:bg-red-100"
+      >
+        <X className="mr-2 h-4 w-4" />
+        Cancel 
+      </Button> 
         </CardFooter>
       </Card>
     </div>

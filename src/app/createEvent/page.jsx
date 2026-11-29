@@ -16,7 +16,8 @@ import {
 import { getTodayInputValue } from "@/lib/events";
 import { authClient } from "@/lib/auth-client";
 import { getTokenFromClient } from "@/lib/clientToken";
-
+import { redirect } from "next/navigation";
+import { toast } from "@/components/ui/toast";
 
 const API_URL = "http://localhost:5000";
 
@@ -79,7 +80,7 @@ const CreateEventPage = () => {
     setFeedback(null);
     const token = await getTokenFromClient();
 
-    try {
+   
       const response = await fetch(`${API_URL}/createEvent/${user.id}`, {
         method: "POST",
         headers: {
@@ -102,24 +103,18 @@ const CreateEventPage = () => {
       }
 
       resetForm();
-      setFeedback({
-        type: "success",
-        message: "Event published successfully!",
+      if(response.ok){
+         toast.add({
+        title: "Event published successfully!",
+        description:new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Dhaka",
+  })
       });
+        redirect('/upcomingEvent')
+      }
     
-     
-    } catch (error) {
-      setFeedback({
-        type: "error",
-        message:
-          error.message || "Something went wrong. Please try again later.",
-      });
-    } finally {
-      setIsSubmitting(false);
-
-    }
     
-  };
+  }
 
   const inputStyle =
     "w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-brand-ink outline-none transition placeholder:text-brand-muted/50 focus:border-brand-accent focus:bg-card focus:ring-4 focus:ring-brand-soft";

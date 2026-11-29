@@ -152,7 +152,7 @@ const EditEvent = ({ Data }) => {
             className="h-11 rounded-full border-[#B9F27C] bg-[#EAF5DF] px-6 font-semibold text-[#123B35] hover:bg-[#DCEFCB]"
           >
             <PencilLine className="mr-2 h-4 w-4" />
-            Edit Event
+            Edit 
           </Button>
         }
       >

@@ -3,6 +3,7 @@ import "./globals.css";
 
 import SiteNavbar from "@/components/site-navbar";
 import Footer from "@/components/footer";
+import { Toaster } from "@/components/ui/toast";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
         <SiteNavbar />
         <main className="flex-1">{children}</main>
         <Footer></Footer>
+        <Toaster></Toaster>
       </body>
     </html>
   );

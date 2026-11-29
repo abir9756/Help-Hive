@@ -20,6 +20,7 @@ import { redirect } from "next/navigation";
 import { Button, Description, FieldError, Input, TextField } from "@heroui/react";
 import { Label } from "@/components/ui/label";
 import { FcGoogle } from "react-icons/fc";
+import { toast } from "@/components/ui/toast";
 
 
 export default function SignUpPage() {
@@ -33,6 +34,12 @@ export default function SignUpPage() {
       ...Data,
     });
     if (data) {
+       toast.add({
+        title: " Sign Up Successfully ",
+        description:new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Dhaka",
+  })
+      });
       redirect("/");
     }
     if (error) {
@@ -44,6 +51,7 @@ export default function SignUpPage() {
     const socialGoogleData = await authClient.signIn.social({
       provider: "google",
     });
+    console.log(socialGoogleData)
   };
 
   return (

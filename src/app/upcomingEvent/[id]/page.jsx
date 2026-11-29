@@ -14,27 +14,15 @@ import {
   X,
 } from "lucide-react";
 import JointEventCard from "@/components/jointEvent/jointEventCard";
-import { getTokenFromServer } from "@/lib/serverToken";
 
-function LoadingState() {
-  return (
-    <div className="flex min-h-[calc(100svh-104px)] items-center justify-center bg-brand-surface">
-      <LoaderCircle
-        className="animate-spin text-brand-accent"
-        size={40}
-        aria-hidden="true"
-      />
-    </div>
-  );
-}
+
+
 
 export default async function EventDetailsPage({ params }) {
   const { id } = await params;
-  const token = await getTokenFromServer();
+  
   const res = await fetch(`http://localhost:5000/upcomingEvent/${id}`,
-     {headers:{
-      authorization:`Bearer ${token}`
-    }}
+    {cache:'no-store'}
   );
   const Data = await res.json();
 
