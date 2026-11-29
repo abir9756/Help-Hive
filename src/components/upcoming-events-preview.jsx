@@ -7,7 +7,7 @@ import { ArrowRight, CalendarDays } from "lucide-react";
 import EventCard from "@/components/event-card";
 import { getUpcomingEvents } from "@/lib/events";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API_URL =  "http://localhost:5000";
 const PREVIEW_LIMIT = 6;
 
 export default function UpcomingEventsPreview() {

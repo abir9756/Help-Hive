@@ -5,10 +5,13 @@ import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
 import { getTokenFromClient } from "@/lib/clientToken";
+import { redirect } from "next/navigation";
 
 const JointEventCard = ({ Data }) => {
   const { data: session } = authClient.useSession();
   const user = session?.user;
+
+  
 
   const handleBooking = async (e) => {
     e.preventDefault();
@@ -31,7 +34,10 @@ const JointEventCard = ({ Data }) => {
       body: JSON.stringify(data),
     });
     const resdata = await res.json();
-    console.log(resdata);
+    if(resdata){
+      redirect('/joined-events')
+    }
+    
   };
 
   const handleShare = async () => {

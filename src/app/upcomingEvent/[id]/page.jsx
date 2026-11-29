@@ -15,8 +15,6 @@ import {
 } from "lucide-react";
 import JointEventCard from "@/components/jointEvent/jointEventCard";
 import { Button } from "@heroui/react";
-import EditEvent from "@/components/manageCreateEvent/editEvent";
-import DeleteEvent from "@/components/manageCreateEvent/deleteEvent";
 import { getTokenFromServer } from "@/lib/serverToken";
 
 function LoadingState() {
@@ -135,13 +133,7 @@ export default async function EventDetailsPage({ params }) {
                   </div>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-3 mt-6">
-              
-                <EditEvent Data={Data} />
 
-              
-                <DeleteEvent Data={Data}/>
-              </div>
             </div>
 
             <div className="relative overflow-hidden rounded-[32px] border-4 border-white/10 shadow-2xl">

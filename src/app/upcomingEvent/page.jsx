@@ -8,9 +8,7 @@ import { getUpcomingEvents } from "@/lib/events";
 
 const API_URL =  "http://localhost:5000";
 
-export const metadata = {
-  title: "Upcoming Events — HelpHive",
-};
+
 
 async function getEvents() {
   try {

@@ -17,6 +17,7 @@ import { getTodayInputValue } from "@/lib/events";
 import { authClient } from "@/lib/auth-client";
 import { getTokenFromClient } from "@/lib/clientToken";
 
+
 const API_URL = "http://localhost:5000";
 
 const initialFormData = {
@@ -94,6 +95,7 @@ const CreateEventPage = () => {
       });
 
       const data = await response.json().catch(() => null);
+     
 
       if (!response.ok) {
         throw new Error(data?.message || "Failed to publish the event.");
@@ -104,6 +106,8 @@ const CreateEventPage = () => {
         type: "success",
         message: "Event published successfully!",
       });
+    
+     
     } catch (error) {
       setFeedback({
         type: "error",
@@ -112,7 +116,9 @@ const CreateEventPage = () => {
       });
     } finally {
       setIsSubmitting(false);
+
     }
+    
   };
 
   const inputStyle =
