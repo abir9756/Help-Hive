@@ -14,7 +14,6 @@ import {
   X,
 } from "lucide-react";
 import JointEventCard from "@/components/jointEvent/jointEventCard";
-import { Button } from "@heroui/react";
 import { getTokenFromServer } from "@/lib/serverToken";
 
 function LoadingState() {

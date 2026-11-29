@@ -141,7 +141,7 @@ const DeleteEvent = ({ Data }) => {
             <Eye size={15} />
             View
           </Link>
-          <EditEvent></EditEvent>
+          <EditEvent Data={Data}></EditEvent>
 
           <Button
             onClick={handleCancelEvent}
