@@ -17,6 +17,7 @@ import JointEventCard from "@/components/jointEvent/jointEventCard";
 import { Button } from "@heroui/react";
 import EditEvent from "@/components/manageCreateEvent/editEvent";
 import DeleteEvent from "@/components/manageCreateEvent/deleteEvent";
+import { getTokenFromServer } from "@/lib/serverToken";
 
 function LoadingState() {
   return (
@@ -32,7 +33,12 @@ function LoadingState() {
 
 export default async function EventDetailsPage({ params }) {
   const { id } = await params;
-  const res = await fetch(`http://localhost:5000/upcomingEvent/${id}`);
+  const token = await getTokenFromServer();
+  const res = await fetch(`http://localhost:5000/upcomingEvent/${id}`,
+     {headers:{
+      authorization:`Bearer ${token}`
+    }}
+  );
   const Data = await res.json();
 
   const formatDate = (date) =>
