@@ -15,8 +15,9 @@ import {
 
 import { getTodayInputValue } from "@/lib/events";
 import { authClient } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/clientToken";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API_URL = "http://localhost:5000";
 
 const initialFormData = {
   title: "",
@@ -75,12 +76,14 @@ const CreateEventPage = () => {
 
     setIsSubmitting(true);
     setFeedback(null);
+    const token = await getTokenFromClient();
 
     try {
       const response = await fetch(`${API_URL}/createEvent/${user.id}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+           authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           ...formData,
@@ -144,7 +147,9 @@ const CreateEventPage = () => {
         <div className="overflow-hidden rounded-[32px] border border-border bg-card shadow-[0_30px_70px_-45px_rgba(10,61,43,0.5)]">
           {/* Card Header */}
           <div className="border-b border-border bg-brand-soft/40 px-6 py-6 sm:px-9">
-            <h2 className="text-lg font-bold text-brand-ink">Event Information</h2>
+            <h2 className="text-lg font-bold text-brand-ink">
+              Event Information
+            </h2>
             <p className="mt-1 text-sm text-brand-muted">
               Fill in the details to publish your community event.
             </p>
@@ -276,11 +281,7 @@ const CreateEventPage = () => {
               </label>
 
               <div className="relative">
-                <ImageIcon
-                  className={iconStyle}
-                  size={19}
-                  aria-hidden="true"
-                />
+                <ImageIcon className={iconStyle} size={19} aria-hidden="true" />
 
                 <input
                   id="event-thumbnail"
@@ -358,8 +359,8 @@ const CreateEventPage = () => {
                 htmlFor="event-terms"
                 className="text-xs leading-6 text-brand-muted"
               >
-                I confirm that the information provided is accurate and
-                this event follows HelpHive&apos;s community guidelines.
+                I confirm that the information provided is accurate and this
+                event follows HelpHive&apos;s community guidelines.
               </label>
             </div>
 
@@ -401,8 +402,8 @@ const CreateEventPage = () => {
 
         {/* Bottom Note */}
         <p className="mt-6 text-center text-xs text-brand-muted/70">
-          Every small action creates a bigger impact. Thank you for being
-          part of HelpHive.
+          Every small action creates a bigger impact. Thank you for being part
+          of HelpHive.
         </p>
       </div>
     </main>

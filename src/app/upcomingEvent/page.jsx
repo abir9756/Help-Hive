@@ -6,7 +6,7 @@ import { ArrowRight, CalendarCheck } from "lucide-react";
 import UpcomingEventsExplorer from "@/components/upcoming-events-explorer";
 import { getUpcomingEvents } from "@/lib/events";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API_URL =  "http://localhost:5000";
 
 export const metadata = {
   title: "Upcoming Events — HelpHive",

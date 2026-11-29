@@ -24,20 +24,30 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
+import { getTokenFromClient } from '@/lib/clientToken';
+
+
 
 
 const DeleteBookingEvent = ({booking}) => {
 
      const handleCancelBooking = async()=>{
+        const token = await getTokenFromClient();
+      
     const res = await fetch(`http://localhost:5000/userBookings/${booking._id}`,
-      {method:'DELETE'}
+      {method:'DELETE',
+        headers:{
+      authorization:`Bearer ${token}`
+        }}
     )
 
      if (!res.ok) {
       throw new Error("Failed to cancel booking");
     }
+  
 
     const data = await res.json()
+    
     console.log(data)
   }
     return (

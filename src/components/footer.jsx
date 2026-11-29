@@ -115,25 +115,8 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Call to Action */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl border border-white/10 bg-white/[0.06] p-7 sm:flex-row sm:p-10">
-          <div>
-            <h3 className="text-2xl font-bold">
-              Small actions. <span className="text-brand-light">Big impact.</span>
-            </h3>
-            <p className="mt-2 text-sm text-white/70">
-              Be part of something meaningful. Start making a difference today.
-            </p>
-          </div>
+        
 
-          <Link
-            href="/upcomingEvent"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-light px-6 py-3 font-bold text-brand-deep transition hover:bg-brand-light/85"
-          >
-            Explore Events
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
       </div>
 
       {/* Bottom Footer */}

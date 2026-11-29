@@ -26,6 +26,7 @@ import {
 
 import { getTodayInputValue } from "@/lib/events";
 import { authClient } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/clientToken";
 
 const API_URL = "http://localhost:5000";
 
@@ -99,6 +100,7 @@ const EditEvent = ({ Data }) => {
 
     setIsSubmitting(true);
     setFeedback(null);
+    const token = await getTokenFromClient();
 
     try {
       const { _id, ...updatedData } = formData;
@@ -107,6 +109,7 @@ const EditEvent = ({ Data }) => {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(updatedData),
       });

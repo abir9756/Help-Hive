@@ -19,17 +19,21 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import DeleteBookingEvent from "@/components/jointEvent/deleteBookingEvent";
-
-
+import { getTokenFromServer } from "@/lib/serverToken";
 
 export default async function JoinedEventsPage() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
   const user = session?.user;
+  const token = await getTokenFromServer();
 
-  const res = await fetch(`http://localhost:5000/userBookings/${user?.email}`);
-   const data = await res.json();
+  const res = await fetch(`http://localhost:5000/userBookings/${user?.email}`, {
+    headers: {
+      authorization: `Bearer ${token}`,
+    },
+  });
+  const data = await res.json();
 
   return (
     <main className="min-h-[calc(100svh-104px)] bg-brand-surface px-4 py-10 sm:px-6 md:py-14">
@@ -87,8 +91,11 @@ export default async function JoinedEventsPage() {
 
           {/* Booking Cards */}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.map((booking,index) => (
-             <DeleteBookingEvent booking={booking} key={index}></DeleteBookingEvent>
+            {data.map((booking, index) => (
+              <DeleteBookingEvent
+                booking={booking}
+                key={index}
+              ></DeleteBookingEvent>
             ))}
           </div>
         </section>
