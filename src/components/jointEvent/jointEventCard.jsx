@@ -38,7 +38,7 @@ const JointEventCard = ({ Data }) => {
     const resdata = await res.json();
     if (resdata) {
       toast.add({
-        title: "Event Cancel successfully!",
+        title: "Joined Event successfully!",
       });
       redirect("/joined-events");
     }
