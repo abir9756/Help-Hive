@@ -19,7 +19,7 @@ import { getTokenFromClient } from "@/lib/clientToken";
 import { redirect } from "next/navigation";
 import { toast } from "@/components/ui/toast";
 
-const API_URL = process.env.SERVER_URL;
+const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
 const initialFormData = {
   title: "",

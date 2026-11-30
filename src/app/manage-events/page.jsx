@@ -13,7 +13,7 @@ export default async function ManageEventsPage() {
 
   const token = await getTokenFromServer();
 
-  const res = await fetch(`${process.env.SERVER_URL}/manageEvent/${user?.email}`, {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/manageEvent/${user?.email}`, {
     headers: {
       authorization: `Bearer ${token}`,
     },

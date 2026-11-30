@@ -28,7 +28,7 @@ import { getTodayInputValue } from "@/lib/events";
 import { authClient } from "@/lib/auth-client";
 import { getTokenFromClient } from "@/lib/clientToken";
 
-const API_URL = process.env.SERVER_URL;
+const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
 const getFormData = (Data) => ({
   title: Data?.title || "",
