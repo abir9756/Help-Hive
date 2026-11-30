@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🐝 HelpHive — Together for a Better Tomorrow
 
-## Getting Started
+### Make Your Community a Better Place.
 
-First, run the development server:
+**HelpHive** is a community-driven volunteering and social service platform designed to bring people together through meaningful activities. It helps individuals discover community events, organize initiatives, connect with volunteers, and contribute to making society a better place.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Whether it's planting trees, supporting underprivileged families, donating essentials, or helping animals, HelpHive makes it easier to turn small acts of kindness into meaningful change.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🌐 **Live Website:** [https://helphive-frontend-azure.vercel.app](https://helphive-frontend-azure.vercel.app)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✨ Key Features
 
-## Learn More
+- **🔐 Secure Authentication:** Create an account and sign in securely to access personalized platform features.
+- **📅 Explore Community Events:** Discover upcoming volunteering opportunities and social service activities.
+- **➕ Create Events:** Organize your own community initiatives by providing event details, dates, locations, images, and descriptions.
+- **🤝 Join Events:** Participate in meaningful activities and connect with people who share your passion for helping others.
+- **📋 Manage Your Events:** Edit, update, and manage events you have created.
+- **❤️ Track Joined Events:** Keep track of the community events you have joined and manage your participation.
+- **🔎 Search & Filter:** Find events easily by searching event names or locations and filtering by categories.
+- **🌍 Multiple Service Categories:** Explore activities related to Community Service, Cleanup, Plantation, Education, Donation, Healthcare, and Animal Welfare.
+- **📱 Responsive Design:** Enjoy a clean and user-friendly experience across desktop, tablet, and mobile devices.
 
-To learn more about Next.js, take a look at the following resources:
+## 🎯 Project Goals
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+HelpHive aims to:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Encourage people to participate in social welfare activities.
+- Make community volunteering more accessible.
+- Connect event organizers with interested volunteers.
+- Promote environmental awareness and social responsibility.
+- Build a stronger, kinder, and more connected community.
 
-## Deploy on Vercel
+## 🛠️ Technologies Used
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Frontend
+- Next.js
+- React.js
+- Tailwind CSS
+- shadcn/ui
+- Lucide React
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Backend & Database
+- Node.js
+- Express.js
+- MongoDB
+
+### Authentication
+- Better Auth
+
+### Deployment
+- Vercel
+
+## 📂 Main Features & Pages
+
+| Page | Description |
+|---|---|
+| Home | Introduction to HelpHive and featured community activities |
+| Upcoming Events | Browse, search, and filter available events |
+| Event Details | View detailed information about individual events |
+| Create Event | Publish new community initiatives |
+| Joined Events | View events you have joined |
+| Manage Events | Manage and update your created events |
+| Authentication | Register and sign in to your account |
+
+
+
+## 🌱 Our Vision
+
+We believe that positive change starts with small actions. A single volunteer, a single event, or a single act of kindness can inspire an entire community.
+
+**HelpHive is more than just an event management platform — it's a place where people come together to make a difference.**
+
+### Together, we can create a better tomorrow. 💚
+
+---
+
+<p align="center">
+  Made with ❤️ for a better community.
+  <br/>
+  <strong>HelpHive © 2026</strong>
+</p>
