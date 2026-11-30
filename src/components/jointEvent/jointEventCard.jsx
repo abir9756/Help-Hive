@@ -37,11 +37,12 @@ const JointEventCard = ({ Data }) => {
     );
     const resdata = await res.json();
     if (resdata) {
+      if(user){
       toast.add({
         title: "Joined Event successfully!",
       });
       redirect("/joined-events");
-    }
+    }}
   };
 
   const handleShare = async () => {
