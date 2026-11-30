@@ -6,12 +6,11 @@ import React from "react";
 import { Button } from "../ui/button";
 import { getTokenFromClient } from "@/lib/clientToken";
 import { redirect } from "next/navigation";
+import { toast } from "../ui/toast";
 
 const JointEventCard = ({ Data }) => {
   const { data: session } = authClient.useSession();
   const user = session?.user;
-
-  
 
   const handleBooking = async (e) => {
     e.preventDefault();
@@ -25,27 +24,38 @@ const JointEventCard = ({ Data }) => {
     };
     const token = await getTokenFromClient();
 
-    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/eventBookings`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        authorization: `Bearer ${token}`,
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_URL}/eventBookings`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(data),
       },
-      body: JSON.stringify(data),
-    });
+    );
     const resdata = await res.json();
-    if(resdata){
-      redirect('/joined-events')
+    if (resdata) {
+      toast.add({
+        title: "Event Cancel successfully!",
+      });
+      redirect("/joined-events");
     }
-    
   };
 
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      alert("Event link copied!");
+      
+      toast.add({
+        title: "Event link copied!",
+      });
     } catch {
-      alert("Unable to copy event link.");
+      toast.add({
+        title: "Unable to copy event link.",
+      });
+     
     }
   };
 

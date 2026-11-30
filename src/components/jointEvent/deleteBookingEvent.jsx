@@ -25,6 +25,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { getTokenFromClient } from "@/lib/clientToken";
+import { toast } from "../ui/toast";
+import { redirect } from "next/navigation";
 
 const DeleteBookingEvent = ({ booking }) => {
   const handleCancelBooking = async () => {
@@ -45,7 +47,13 @@ const DeleteBookingEvent = ({ booking }) => {
     }
 
     const data = await res.json();
-
+     if (data) {
+            toast.add({
+            title: "Event Cancel successfully!",
+          
+          });
+          redirect("/joined-events");
+        }
     console.log(data);
   };
   return (
