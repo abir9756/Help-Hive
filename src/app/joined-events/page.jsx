@@ -29,7 +29,7 @@ export default async function JoinedEventsPage() {
   const user = session?.user;
   const token = await getTokenFromServer();
 
-  const res = await fetch(`http://localhost:5000/userBookings/${user?.email}`, {
+  const res = await fetch(`${process.env.SERVER_URL}/userBookings/${user?.email}`, {
     headers: {
       authorization: `Bearer ${token}`,
     },

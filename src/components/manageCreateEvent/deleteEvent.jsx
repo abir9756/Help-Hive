@@ -27,12 +27,13 @@ import {
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import EditEvent from "./editEvent";
+import { toast } from "../ui/toast";
 
 const DeleteEvent = ({ Data }) => {
   const handleCancelEvent = async () => {
     const token = await getTokenFromClient();
 
-    const res = await fetch(`http://localhost:5000/createEvent/${Data._id}`, {
+    const res = await fetch(`${process.env.SERVER_URL}/createEvent/${Data._id}`, {
       method: "DELETE",
        headers:{
       authorization:`Bearer ${token}`}
@@ -45,7 +46,11 @@ const DeleteEvent = ({ Data }) => {
     const data = await res.json();
 
     if (data) {
-      redirect("/upcomingEvent");
+        toast.add({
+        title: "Event Cancel successfully!",
+      
+      });
+      redirect("/manage-events");
     }
 
     console.log(data);

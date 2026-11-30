@@ -31,7 +31,7 @@ const DeleteBookingEvent = ({ booking }) => {
     const token = await getTokenFromClient();
 
     const res = await fetch(
-      `http://localhost:5000/userBookings/${booking._id}`,
+      `${process.env.SERVER_URL}/userBookings/${booking._id}`,
       {
         method: "DELETE",
         headers: {

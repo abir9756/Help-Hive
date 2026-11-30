@@ -25,7 +25,7 @@ const JointEventCard = ({ Data }) => {
     };
     const token = await getTokenFromClient();
 
-    const res = await fetch("http://localhost:5000/eventBookings", {
+    const res = await fetch(`${process.env.SERVER_URL}/eventBookings`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

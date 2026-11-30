@@ -21,7 +21,7 @@ import JointEventCard from "@/components/jointEvent/jointEventCard";
 export default async function EventDetailsPage({ params }) {
   const { id } = await params;
   
-  const res = await fetch(`http://localhost:5000/upcomingEvent/${id}`,
+  const res = await fetch(`${process.env.SERVER_URL}/upcomingEvent/${id}`,
     {cache:'no-store'}
   );
   const Data = await res.json();

@@ -12,16 +12,20 @@ import {
   User,
   Eye,
   EyeOff,
-  
- 
+  Image,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { redirect } from "next/navigation";
-import { Button, Description, FieldError, Input, TextField } from "@heroui/react";
+import {
+  Button,
+  Description,
+  FieldError,
+  Input,
+  TextField,
+} from "@heroui/react";
 import { Label } from "@/components/ui/label";
 import { FcGoogle } from "react-icons/fc";
 import { toast } from "@/components/ui/toast";
-
 
 export default function SignUpPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -34,11 +38,11 @@ export default function SignUpPage() {
       ...Data,
     });
     if (data) {
-       toast.add({
+      toast.add({
         title: " Sign Up Successfully ",
-        description:new Date().toLocaleDateString("en-CA", {
-    timeZone: "Asia/Dhaka",
-  })
+        description: new Date().toLocaleDateString("en-CA", {
+          timeZone: "Asia/Dhaka",
+        }),
       });
       redirect("/");
     }
@@ -47,11 +51,11 @@ export default function SignUpPage() {
     }
   };
 
-    const handleGoogleSignUp = async () => {
+  const handleGoogleSignUp = async () => {
     const socialGoogleData = await authClient.signIn.social({
       provider: "google",
     });
-    console.log(socialGoogleData)
+    console.log(socialGoogleData);
   };
 
   return (
@@ -181,6 +185,28 @@ export default function SignUpPage() {
                   type="email"
                   name="email"
                   placeholder="example@email.com"
+                  className="w-full rounded-xl border border-border bg-background py-3.5 pr-4 pl-12 text-brand-ink outline-none transition placeholder:text-brand-muted/50 focus:border-brand-accent focus:ring-2 focus:ring-brand-soft"
+                  required
+                />
+              </div>
+            </div>
+
+            {/* Profile Image URL */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-brand-ink/80">
+                Image url
+              </label>
+
+              <div className="relative">
+                <Mail
+                  className="absolute top-1/2 left-4 -translate-y-1/2 text-brand-muted/70"
+                  size={19}
+                  aria-hidden="true"
+                />
+                <input
+                  type="url"
+                  name="image"
+                  placeholder="https://example.com/your-profile-image.jpg"
                   className="w-full rounded-xl border border-border bg-background py-3.5 pr-4 pl-12 text-brand-ink outline-none transition placeholder:text-brand-muted/50 focus:border-brand-accent focus:ring-2 focus:ring-brand-soft"
                   required
                 />
